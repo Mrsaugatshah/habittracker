@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Habit Tracker</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>Habit Tracker</h1>
+            <p class="subtitle">Track your daily habits and build consistency</p>
+        </header>
+
+        <!-- Progress Bar -->
+        <div class="progress-section">
+            <div class="progress-header">
+                <h3>Today's Progress</h3>
+                <span class="progress-percent" id="progressPercent">0%</span>
+            </div>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <!-- Habits Section -->
+        <section class="habits-section">
+            <div class="section-header">
+                <h2 class="section-title">Habits</h2>
+                <button class="btn-primary" id="addHabitBtn">+ Add New Habit</button>
+            </div>
+            
+            <div class="habits-grid" id="habitsGrid">
+                <!-- Habits will be dynamically inserted here -->
+            </div>
+        </section>
+
+        <!-- Daily Tracker Section -->
+        <section class="tracker-section">
+            <div class="section-header">
+                <h2 class="section-title">Today's Checklist</h2>
+                <span class="tracker-date" id="currentDate"></span>
+            </div>
+
+            <div class="checklist" id="checklist">
+                <!-- Checklist items will be dynamically inserted here -->
+            </div>
+        </section>
+
+        <!-- Routine Section -->
+        <section class="routine-section">
+            <h2 class="section-title">Routine</h2>
+            
+            <div class="routine-grid" id="routineGrid">
+                <!-- Routine will be dynamically inserted here -->
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p class="quote">Consistency is key to building lasting habits.</p>
+            
+            <div class="footer-links">
+                <span class="creator">Created by HabitTracker</span>
+                <span class="separator">|</span>
+                <a href="#" class="footer-link" id="resetData">Reset Data</a>
+                <span class="separator">|</span>
+                <a href="#" class="footer-link" id="exportData">Export Data</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal" id="habitModal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modalTitle">Add New Habit</h2>
+            <form id="habitForm">
+                <div class="form-group">
+                    <label for="habitName">Habit Name:</label>
+                    <input type="text" id="habitName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Labels:</label>
+                    <div id="labelsContainer">
+                        <div class="label-input-group">
+                            <select class="label-type">
+                                <option value="area">Area</option>
+                                <option value="time">Time</option>
+                                <option value="difficulty">Difficulty</option>
+                                <option value="custom">Custom</option>
+                            </select>
+                            <input type="text" class="label-value" placeholder="Value">
+                            <button type="button" class="remove-label">×</button>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-secondary" id="addLabelBtn">+ Add Label</button>
+                </div>
+                
+                <div class="form-group">
+                    <label for="habitRoutine">Add to Routine:</label>
+                    <select id="habitRoutine">
+                        <option value="">None</option>
+                        <option value="morning">Morning</option>
+                        <option value="evening">Evening</option>
+                        <option value="both">Both</option>
+                    </select>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">Save Habit</button>
+                    <button type="button" class="btn-secondary" id="cancelModal">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>
