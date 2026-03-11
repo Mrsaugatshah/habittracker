@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<h2>Your Habits</h2>
+<div class="habits-list">
+    {% for habit in habits %}
+    <div class="habit-card">
+        <h3>{{ habit.name }}</h3>
+        <p>{{ habit.description }}</p>
+        <p>Frequency: {{ habit.frequency }}</p>
+        <p>Streak: {{ habit.streak }} days</p>
+        <button class="mark-complete" data-habit-id="{{ habit.id }}">Mark Complete</button>
+    </div>
+    {% empty %}
+    <p>You haven't added any habits yet. <a href="{% url 'add_habit' %}">Add your first habit!</a></p>
+    {% endfor %}
+</div>
+{% endblock %}
